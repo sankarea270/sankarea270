@@ -145,14 +145,13 @@ def project(name, title, lines, tags, shots, heading=None):
 @keyframes s{{0%{{opacity:0}}{b:.1f}%{{opacity:1}}{a + b:.1f}%{{opacity:1}}{a + 2 * b:.1f}%,100%{{opacity:0}}}}
 .z{{transform-origin:860px {top + 260}px;animation:z 20s ease-in-out infinite}}@keyframes z{{50%{{transform:scale(1.06)}}}}{REDUCE}</style>
 <defs><linearGradient id="l"><stop stop-color="{BG}"/><stop offset=".5" stop-color="{BG}" stop-opacity=".25"/><stop offset=".62" stop-color="{BG}" stop-opacity="0"/><stop offset=".9" stop-color="{BG}" stop-opacity="0"/><stop offset="1" stop-color="{BG}"/></linearGradient>
-<linearGradient id="v" x2="0" y2="1"><stop stop-color="{BG}"/><stop offset=".16" stop-color="{BG}" stop-opacity="0"/><stop offset=".8" stop-color="{BG}" stop-opacity="0"/><stop offset="1" stop-color="{BG}"/></linearGradient>
-<clipPath id="c"><rect x="420" y="{top}" width="860" height="520"/></clipPath></defs><rect width="{W}" height="{h}" fill="{BG}"/>""",
-      '<g clip-path="url(#c)"><g class="z">']
+<linearGradient id="v" x2="0" y2="1"><stop stop-color="{BG}"/><stop offset=".16" stop-color="{BG}" stop-opacity="0"/><stop offset=".8" stop-color="{BG}" stop-opacity="0"/><stop offset="1" stop-color="{BG}"/></linearGradient></defs><rect width="{W}" height="{h}" fill="{BG}"/>""",
+      '<g><g class="z">']
     # la primera captura queda fija debajo: nunca se ve un hueco entre fundidos
     o.append(f'<image href="{shot(shots[0])}" x="420" y="{top}" width="860" height="520"/>')
     for k, p in enumerate(shots[1:], 1):
         o.append(f'<image class="s" style="animation-delay:{k * 5 - dur}s" href="{shot(p)}" x="420" y="{top}" width="860" height="520"/>')
-    o.append(f'</g></g><rect x="419" y="{top - 1}" width="862" height="522" fill="url(#l)"/><rect x="419" y="{top - 1}" width="862" height="522" fill="url(#v)"/><rect x="420" y="{top}" width="860" height="520" fill="none" stroke="{BG}" stroke-width="10"/>')
+    o.append(f'</g></g><rect x="419" y="{top - 1}" width="862" height="522" fill="url(#l)"/><rect x="419" y="{top - 1}" width="862" height="522" fill="url(#v)"/><rect x="386" y="{top - 34}" width="928" height="588" fill="none" stroke="{BG}" stroke-width="72"/>')
     if heading: o.append(text(heading, 64, 84, 54, "#eef3ff", 700))
     y = top + 190
     o.append(text(title, 64, y, 46, "#eef3ff", 700))
