@@ -128,11 +128,21 @@ for k, row in enumerate(rows):
 save("stack", o + [f"<style>{''.join(css)}{REDUCE}</style><defs>{''.join(defs)}</defs><rect width=\"{W}\" height=\"330\" fill=\"{BG}\"/>"] + body + [f'<rect width="{W}" height="330" fill="url(#f)"/></svg>'])
 
 # ------------------------------ proyectos ------------------------------
+def fade(w, h):
+    def ramp(n, a, b):     # 0 en los bordes, 1 dentro; a y b = proporción del fundido en cada lado
+        k = lambda v: max(0, min(1, v)) ** 2 * (3 - 2 * max(0, min(1, v)))
+        return [k((i - 4) / (n * a)) * k((n - 5 - i) / (n * b)) for i in range(n)]
+    X, Y = ramp(w, .5, .12), ramp(h, .17, .2)
+    m = Image.new("L", (w, h)); m.putdata([round(255 * x * y) for y in Y for x in X])
+    return m
+
 def shot(path):
     im = Image.open(f"{SITE}/public/projects/{path}.webp").convert("RGB")
     h = round(im.width * 520 / 860)
     im = im.crop((0, 0, im.width, min(h, im.height))).resize((1032, 624), Image.LANCZOS)
-    b = io.BytesIO(); im.save(b, "JPEG", quality=80, optimize=True)
+    # el fundido va dentro de la foto: sus bordes son exactamente el color de la página
+    im = Image.composite(im, Image.new("RGB", im.size, BG), fade(*im.size))
+    b = io.BytesIO(); im.save(b, "JPEG", quality=84, subsampling=0, optimize=True)
     return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
 
 def project(name, title, lines, tags, shots, heading=None):
@@ -144,14 +154,13 @@ def project(name, title, lines, tags, shots, heading=None):
       f"""<style>.s{{opacity:0;animation:s {dur}s linear infinite}}.s0{{opacity:1}}
 @keyframes s{{0%{{opacity:0}}{b:.1f}%{{opacity:1}}{a + b:.1f}%{{opacity:1}}{a + 2 * b:.1f}%,100%{{opacity:0}}}}
 .z{{transform-origin:860px {top + 260}px;animation:z 20s ease-in-out infinite}}@keyframes z{{50%{{transform:scale(1.06)}}}}{REDUCE}</style>
-<defs><linearGradient id="l"><stop stop-color="{BG}"/><stop offset=".5" stop-color="{BG}" stop-opacity=".25"/><stop offset=".62" stop-color="{BG}" stop-opacity="0"/><stop offset=".9" stop-color="{BG}" stop-opacity="0"/><stop offset="1" stop-color="{BG}"/></linearGradient>
-<linearGradient id="v" x2="0" y2="1"><stop stop-color="{BG}"/><stop offset=".16" stop-color="{BG}" stop-opacity="0"/><stop offset=".8" stop-color="{BG}" stop-opacity="0"/><stop offset="1" stop-color="{BG}"/></linearGradient></defs><rect width="{W}" height="{h}" fill="{BG}"/>""",
+<rect width="{W}" height="{h}" fill="{BG}"/>""",
       '<g><g class="z">']
     # la primera captura queda fija debajo: nunca se ve un hueco entre fundidos
     o.append(f'<image href="{shot(shots[0])}" x="420" y="{top}" width="860" height="520"/>')
     for k, p in enumerate(shots[1:], 1):
         o.append(f'<image class="s" style="animation-delay:{k * 5 - dur}s" href="{shot(p)}" x="420" y="{top}" width="860" height="520"/>')
-    o.append(f'</g></g><rect x="419" y="{top - 1}" width="862" height="522" fill="url(#l)"/><rect x="419" y="{top - 1}" width="862" height="522" fill="url(#v)"/><rect x="386" y="{top - 34}" width="928" height="588" fill="none" stroke="{BG}" stroke-width="72"/>')
+    o.append('</g></g>')
     if heading: o.append(text(heading, 64, 84, 54, "#eef3ff", 700))
     y = top + 190
     o.append(text(title, 64, y, 46, "#eef3ff", 700))
