@@ -152,7 +152,7 @@ def project(name, title, lines, tags, shots, heading=None):
     o.append(f'<image href="{shot(shots[0])}" x="420" y="{top}" width="860" height="520"/>')
     for k, p in enumerate(shots[1:], 1):
         o.append(f'<image class="s" style="animation-delay:{k * 5 - dur}s" href="{shot(p)}" x="420" y="{top}" width="860" height="520"/>')
-    o.append(f'</g></g><rect x="419" y="{top - 1}" width="862" height="522" fill="url(#l)"/><rect x="419" y="{top - 1}" width="862" height="522" fill="url(#v)"/>')
+    o.append(f'</g></g><rect x="419" y="{top - 1}" width="862" height="522" fill="url(#l)"/><rect x="419" y="{top - 1}" width="862" height="522" fill="url(#v)"/><rect x="420" y="{top}" width="860" height="520" fill="none" stroke="{BG}" stroke-width="10"/>')
     if heading: o.append(text(heading, 64, 84, 54, "#eef3ff", 700))
     y = top + 190
     o.append(text(title, 64, y, 46, "#eef3ff", 700))
