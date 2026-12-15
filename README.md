@@ -1,38 +1,5 @@
-<a href="https://atuqcode.com">
-  <img src="assets/gon.webp" width="100%" alt="Hola, soy José. Salgo a cazar ideas y vuelvo con webs, apps y 3D. Gon, de Hunter x Hunter, junto al gato 3D de ATUQCODE con aura verde.">
-</a>
+<p><a href="https://atuqcode.com"><img align="top" width="100%" src="assets/gon.webp" alt="Hola, soy José. Desarrollo páginas web, aplicaciones y experiencias 3D. Fundador de ATUQCODE."></a><img align="top" width="100%" src="assets/habilidades.svg" alt="Mis habilidades: backend y datos, frontend, diseño y 3D, automatización e IA, nube y despliegue, apps móviles."><img align="top" width="100%" src="assets/stack.svg" alt="Tecnologías con las que trabajo: JavaScript, TypeScript, React, Next.js, Node.js, Python, Blender, Three.js, Docker y más."><a href="https://atuqcode.com"><img align="top" width="100%" src="assets/atuqcode.webp" alt="ATUQCODE, mi empresa: diseño web, aplicaciones y software a medida."></a><a href="https://atuqcode.com/demos/ladera/"><img align="top" width="100%" src="assets/ladera.svg" alt="Mis proyectos. Ladera: tienda de café con recorrido inmersivo y objetos 3D."></a><a href="https://forge.atuqcode.com"><img align="top" width="100%" src="assets/forge.svg" alt="Forge Fitness: web de gimnasio donde el scroll mueve la cámara."></a><a href="https://github.com/sankarea270?tab=repositories"><img align="top" width="100%" src="assets/contribuciones.svg" alt="Mis contribuciones del último año en 3D."></a><a href="https://atuqcode.com"><img align="top" width="100%" src="assets/killua.webp" alt="Trabajemos juntos. Cuéntame tu proyecto en atuqcode.com."></a></p>
 
-Soy José, desarrollador en Perú 🇵🇪 y creador de [ATUQCODE](https://atuqcode.com). Diseño y programo páginas web, aplicaciones y experiencias 3D que corren en el navegador.
+<p align="center"><a href="https://atuqcode.com">atuqcode.com</a> · <a href="https://www.instagram.com/atuqcodesite/">Instagram</a> · <a href="https://www.facebook.com/p/Atuq-Code-61593430502790/">Facebook</a></p>
 
-En el examen de cazador hay que elegir un camino. El mío es que una idea termine publicada y funcionando.
-
-## Mi hexágono Nen
-
-<img src="assets/nen.svg" width="100%" alt="Hexágono Nen. Intensificación: backend y datos. Transmutación: frontend. Materialización: diseño y 3D. Especialización: automatización e IA. Manipulación: nube y despliegue. Emisión: apps móviles.">
-
-## ATUQCODE
-
-<a href="https://atuqcode.com">
-  <img src="assets/atuqcode.webp" width="100%" alt="El gato 3D de ATUQCODE pesca el símbolo de código frente a un agujero negro.">
-</a>
-
-El gato y el agujero negro son los mismos de [atuqcode.com](https://atuqcode.com): el gato está modelado en Blender y el agujero negro es un shader que se calcula en vivo con Three.js.
-
-## Presas recientes
-
-| [Forge Fitness](https://forge.atuqcode.com) | [Ladera](https://atuqcode.com/demos/ladera/) |
-| :-- | :-- |
-| <a href="https://forge.atuqcode.com"><img src="assets/forge.webp" alt="Portada de Forge Fitness"></a> | <a href="https://atuqcode.com/demos/ladera/"><img src="assets/ladera.webp" alt="Cafetería de Ladera"></a> |
-| Gimnasio de fuerza: el scroll recorre la sala como una cámara. React y GSAP. | Café de especialidad, del grano a la taza, con tienda. React, Three.js y GSAP. |
-
-Las dos son demos de portafolio: marcas y precios de ejemplo.
-
-## Contacto
-
-<a href="https://atuqcode.com">
-  <img src="assets/killua.webp" width="100%" alt="¿Qué cazamos juntos? Cuéntame tu idea en atuqcode.com. Killua, de Hunter x Hunter.">
-</a>
-
-[atuqcode.com](https://atuqcode.com) · [Instagram](https://www.instagram.com/atuqcodesite/) · [Facebook](https://www.facebook.com/p/Atuq-Code-61593430502790/)
-
-<sub>Perfil hecho por un fan. Hunter x Hunter, Gon y Killua son de Yoshihiro Togashi y sus titulares; los fondos animados vienen de Wallpaper Engine. El gato, el logo y el agujero negro son de ATUQCODE.</sub>
+<p align="center"><sub>Ladera y Forge Fitness son demos de portafolio. Gon y Killua pertenecen a Hunter x Hunter, de Yoshihiro Togashi; animaciones de Wallpaper Engine.</sub></p>
